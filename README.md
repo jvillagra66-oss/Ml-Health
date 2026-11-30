@@ -13,12 +13,15 @@ El objetivo de este proyecto es estructurar de manera óptima las variables clí
 * **Librerías principales:** `pandas`, `numpy`, `matplotlib`, `seaborn`, `ipywidgets` y `scikit-learn`.
 * **Conjunto de datos:** 920 registros clínicos y 16 columnas iniciales.
 
-### 2. Análisis Exploratorio de Datos (EDA)
+### 2. Análisis Exploratorio de Datos (EDA) y Visualizaciones Clínicas
 * **Auditoría de Datos:** Inspección de tipos de datos (`df.info()`), distribución estadística (`df.describe()`) y valores duplicados.
 * **Visualización de la Variable Objetivo:**
   * **Original (`num`):** Distribución del diagnóstico de `0` (ausente) a `4` (gravedad máxima).
   * **Binaria (`enfermo`):** Transformación a clasificación binaria (`1` si presenta enfermedad cardíaca, `0` si no) para facilitar la prevención médica.
 * **Análisis de Valores Faltantes:** Gráfico de barras ordenado para identificar variables con mayor necesidad de imputación (como `ca`, `thal` y `slope`).
+* **Estudio de Distribución y Relaciones:**
+  * **Distribución de Edad:** Gráfico de frecuencias que revela que la mayor parte de la población de estudio se concentra entre los 50 y 65 años.
+  * **Mapa de Calor de Correlaciones:** Análisis de interdependencia clínica que evidencia que factores como el número de vasos coloreados (`ca`) y el electrocardiograma de esfuerzo (`oldpeak`) son fuertes predictores de una afección cardíaca (`enfermo`).
 
 ### 3. Preprocesamiento Automatizado (Pipelines)
 * Estructura de transformación mediante `ColumnTransformer`:
