@@ -1,11 +1,8 @@
-# 🏥 Proyecto de Predicción de Enfermedades Cardíacas (UCI)
+🏥 Proyecto de Predicción de Enfermedades Cardíacas (UCI)
 
 Este repositorio contiene un flujo de trabajo completo para el análisis exploratorio de datos (EDA), la limpieza, el preprocesamiento, la simulación interactiva y el entrenamiento de modelos predictivos sobre un conjunto de datos de enfermedades cardíacas de la **UCI (University of California, Irvine)**.
 
-El objetivo de este proyecto es estructurar de manera óptima las variables clínicas y demográficas para clasificar de forma temprana la presencia de afecciones cardíacas en los pacientes, así como explorar la estimación de variables fisiológicas continuas.
-
----
-
+El objetivo de este proyecto es estructurar de manera óptima las variables clínicas y demográficas para clasificar de forma temprana la presencia de afecciones cardíacas en los pacientes, así como explorar la estimación de variables fisiológicas continua
 ## 📋 Estructura y Flujo del Proyecto
 
 ### 1. Conexión e Importación de Datos
@@ -43,10 +40,3 @@ El objetivo de este proyecto es estructurar de manera óptima las variables clí
 
 ### 8. Simulación Interactiva de Regresión Lineal
 * Simulador visual con `ipywidgets` para sintonizar pendiente (`a`) e intercepto (`b`) analizando el Error Cuadrático Medio (MSE).
-
-### 9. Modelado de Regresión Lineal Predictivo
-* **Algoritmo:** Regresión Lineal de Scikit-Learn (`model_lin`).
-* **Estrategia:** Predicción del nivel de colesterol (`chol`) como variable continua a partir de variables clínicas como edad (`age`), presión arterial (`trestbps`), tipo de dolor de pecho y sexo del paciente.
-
-### 10. Evaluación del Modelo de Regresión
-* **Métrica:** Cálculo del Error Absoluto Medio (MAE) obteniendo un resultado final optimizado de **0.14** sobre el conjunto de prueba.
