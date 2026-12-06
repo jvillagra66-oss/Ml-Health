@@ -1,42 +1,43 @@
-🏥 Proyecto de Predicción de Enfermedades Cardíacas (UCI)
+ 🏥 Proyecto de Predicción de Enfermedades Cardíacas (UCI)
 
-Este repositorio contiene un flujo de trabajo completo para el análisis exploratorio de datos (EDA), la limpieza, el preprocesamiento, la simulación interactiva y el entrenamiento de modelos predictivos sobre un conjunto de datos de enfermedades cardíacas de la **UCI (University of California, Irvine)**.
+Este proyecto implementa un flujo de trabajo completo de Machine Learning enfocado en la salud cardiovascular. A través del análisis exploratorio de datos (EDA), preprocesamiento automatizado, ingeniería de variables y modelado predictivo, analizamos el conjunto de datos de enfermedades cardíacas de la **UCI (University of California, Irvine)** para clasificar el riesgo cardíaco y estimar valores fisiológicos continuos como el colesterol.
 
-El objetivo de este proyecto es estructurar de manera óptima las variables clínicas y demográficas para clasificar de forma temprana la presencia de afecciones cardíacas en los pacientes, así como explorar la estimación de variables fisiológicas continua
+---
+
 ## 📋 Estructura y Flujo del Proyecto
 
 ### 1. Conexión e Importación de Datos
-* **Entorno:** Google Colab con montaje en Google Drive para la gestión del archivo `heart_disease_uci.csv`.
-* **Librerías principales:** `pandas`, `numpy`, `matplotlib`, `seaborn`, `ipywidgets` y `scikit-learn`.
-* **Conjunto de datos:** 920 registros clínicos y 16 columnas iniciales.
+* **Entorno de Trabajo:** Google Colab integrado con Google Drive para la ingesta del archivo `heart_disease_uci.csv`.
+* **Librerías Clave:** `pandas`, `numpy`, `matplotlib`, `seaborn`, `ipywidgets` y `scikit-learn`.
+* **Dataset:** 920 registros clínicos y 16 columnas con historial de variables médicas críticas.
 
 ### 2. Análisis Exploratorio de Datos (EDA) y Visualizaciones Clínicas
-* **Auditoría de Datos:** Inspección de tipos de datos (`df.info()`), distribución estadística (`df.describe()`) y valores duplicados.
-* **Visualización de la Variable Objetivo:**
-  * **Original (`num`):** Distribución del diagnóstico de `0` (ausente) a `4` (gravedad máxima).
-  * **Binaria (`enfermo`):** Transformación a clasificación binaria (`1` si presenta enfermedad cardíaca, `0` si no) para facilitar la prevención médica.
-* **Análisis de Valores Faltantes:** Gráfico de barras ordenado para identificar variables con mayor necesidad de imputación.
-* **Estudio de Distribución y Relaciones:**
-  * **Distribución de Edad:** Revela concentración entre los 50 y 65 años.
-  * **Mapa de Calor de Correlaciones:** Análisis de interdependencia clínica.
+* **Auditoría de Datos:** Inspección estructural mediante `info()`, estadística descriptiva con `describe()` y confirmación de la ausencia de registros duplicados.
+* **Variable Objetivo (`num` y `enfermo`):**
+  * Redefinición del diagnóstico original (`num`, escala 0-4) a una variable binaria (`enfermo`: `1` si presenta riesgo cardíaco, `0` si es normal) para priorizar la prevención médica.
+* **Auditoría de Vacíos:** Identificación gráfica y cuantitativa de valores faltantes (principalmente en variables como `ca`, `thal` y `slope`).
+* **Distribución y Correlación:** Análisis del perfil de edad de los pacientes y mapas de calor con las correlaciones estadísticas de las variables numéricas.
 
-### 3. Preprocesamiento Automatizado (Pipelines)
-* Estructura de transformación mediante `ColumnTransformer` para variables categóricas y numéricas.
+### 3. Preprocesamiento Automatizado e Ingeniería de Variables
+* **Pipeline de Datos:** Construcción de pipelines con `ColumnTransformer` para imputar numéricas (media) y categóricas (moda), acompañado de escalado estándar y codificación One-Hot.
+* **Preprocesamiento Manual Optimizado:** Creación de variables dummy mediante `get_dummies` sobre factores determinantes (`sex`, `cp`) y normalización MinMax de variables continuas (`age`, `trestbps`, `chol`).
 
-### 4. Normalización Manual e Ingeniería de Características
-* **Imputación de Nulos:** Reemplazo de nulos en `'trestbps'` y `'chol'` utilizando su mediana.
-* **Escalado MinMax:** Normalización de `'age'`, `'trestbps'` y `'chol'` en el rango `[0, 1]`.
-* **Codificación de Categóricas:** Aplicación manual de variables dummy (`pd.get_dummies`) sobre `'sex'` y `'cp'`.
+### 4. División de Datos (Split)
+* Partición robusta utilizando un **80% de datos para entrenamiento** (736 registros) y **20% para evaluación final** (184 registros) para evitar el sobreajustamiento.
 
-### 5. Consolidación y Limpieza Final
-* Unión de características y etiqueta objetivo, con un descarte global de filas con vacíos residuales.
+### 5. Clasificación Predictiva (Riesgo Cardíaco)
+* **Algoritmo:** Regresión Logística.
+* **Ajuste Clínico del Umbral:** Se optimizó el umbral de decisión a **47%** para balancear de forma efectiva la precisión y la sensibilidad (*recall*), logrando identificar adecuadamente a los pacientes con riesgo cardíaco.
+* **Evaluación:** Visualización del desempeño a través de matrices de confusión dinámicas y reportes completos de clasificación.
 
-### 6. División de Datos
-* Partición aleatoria bajo una proporción **80% entrenamiento** y **20% evaluación**.
+### 6. Modelado de Regresión Lineal (Estimación de Colesterol)
+* **Algoritmo:** Regresión Lineal Multivariable.
+* **Objetivo:** Predecir los niveles de colesterol (`chol`) como variable continua utilizando factores explicativos clínicos.
+* **Métricas de Evaluación Obtenidas:**
+  * **MAE (Error Absoluto Medio):** **0.14** (indicando un ajuste sumamente cercano en el espacio normalizado).
+  * **MSE (Error Cuadrático Medio):** **0.0315**.
+  * **$R^2$ Score:** **0.0314**.
 
-### 7. Entrenamiento, Evaluación y Ajuste de Umbral (Clasificación)
-* **Algoritmo:** Regresión Logística (`modelo_surf`).
-* **Optimización de Umbral de Decisión (47%):** Ajuste para priorizar la sensibilidad clínica en la identificación de pacientes en riesgo.
-
-### 8. Simulación Interactiva de Regresión Lineal
-* Simulador visual con `ipywidgets` para sintonizar pendiente (`a`) e intercepto (`b`) analizando el Error Cuadrático Medio (MSE).
+### 7. Herramientas de Simulación Interactiva
+* **Simulador de Regresión:** Widget dinámico para experimentar visualmente con la pendiente ($a$) y el intercepto ($b$) calculando el MSE en tiempo real.
+* **Simulador KNN:** Panel visual interactivo en dos dimensiones (Edad vs. Presión Arterial) para clasificar el perfil de nuevos pacientes simulados utilizando el algoritmo de K-Vecinos Cercanos con visualización de distancias.
