@@ -1,4 +1,3 @@
-``markdown
 # 🏥 Proyecto de Predicción de Enfermedades Cardíacas (UCI)
 
 Este proyecto implementa un flujo de trabajo completo de Machine Learning enfocado en la salud cardiovascular. A través del análisis exploratorio de datos (EDA), preprocesamiento automatizado, ingeniería de variables y modelado predictivo, analizamos el conjunto de datos de enfermedades cardíacas de la **UCI (University of California, Irvine)** para clasificar el riesgo cardíaco y estimar valores fisiológicos clínicos continuos como el colesterol.
@@ -26,21 +25,21 @@ Este proyecto implementa un flujo de trabajo completo de Machine Learning enfoca
 * Partición robusta utilizando un **80% de datos para entrenamiento** (736 registros) y **20% para evaluación final** (184 registros) para evitar el sobreajustamiento.
 
 ### 5. Clasificación Predictiva (Riesgo Cardíaco)
-* **Regresión Logística:** Clasificación con ajuste clínico del umbral de decisión a **47%** para balancear de forma efectiva la precisión y la sensibilidad (*recall*).
-* **K-Nearest Neighbors (KNN):** Clasificación basada en distancia utilizando la edad y presión arterial sistólica del paciente, alcanzando un accuracy del **64%**.
+* **Regresión Logística:** Clasificación con ajuste clínico del umbral de decisión a **47%** para balancear de forma efectiva la precisión y la sensibilidad (*recall*), obteniendo un balance de sensibilidad alto para proteger la salud de los pacientes.
+* **K-Nearest Neighbors (KNN):** Clasificación basada en distancia utilizando la edad y presión arterial sistólica del paciente, alcanzando una exactitud global del **64%**.
 
 ### 6. Modelado de Regresión Lineal (Estimación de Colesterol)
 * **Algoritmo:** Regresión Lineal Multivariable.
 * **Objetivo:** Predecir los niveles de colesterol (`chol`) utilizando factores explicativos clínicos.
 * **Métricas de Evaluación Obtenidas:**
-  * **MAE (Error Absoluto Medio):** **0.14**.
-  * **MSE (Error Cuadrático Medio):** **0.0315**.
-  * **$R^2$ Score:** **0.0314**.
+  * **MAE (Error Absoluto Medio):** **0.14**
+  * **MSE (Error Cuadrático Medio):** **0.0315** (equivalente a 3.15e-02)
+  * **$R^2$ Score:** **0.0314**
 
 ### 7. Simuladores Interactivos
 * **Simulador de Regresión:** Widget dinámico para experimentar visualmente con la pendiente ($a$) y el intercepto ($b$) calculando el MSE en tiempo real.
 * **Simulador KNN:** Panel visual interactivo en dos dimensiones (Edad vs. Presión Arterial) para clasificar perfiles interactivos.
 
-### 8. Clasificación con Árboles de Decisión
-* **Modelo:** Análisis robusto mediante `DecisionTreeClassifier` para predecir el riesgo clínico, enfocándonos en el control de profundidad para mitigar el sobreajuste (*overfitting*).
-```
+### 8. Clasificación con Árboles de Decisión y Control de Sobreajuste
+* **Árbol Completo (Sin Podar):** Demostración empírica de Overfitting con una exactitud de entrenamiento del **82.7%** frente a una exactitud de evaluación (Test) de tan solo **58.2%**.
+* **Estrategia Próxima:** Implementación de técnicas de poda controlada de ramas (`max_depth`, `min_samples_leaf`) para corregir la memorización estadística y elevar la capacidad de generalización del diagnóstico clínico.
