@@ -40,6 +40,9 @@ Este proyecto implementa un flujo de trabajo completo de Machine Learning enfoca
 * **Simulador de Regresión:** Widget dinámico para experimentar visualmente con la pendiente ($a$) y el intercepto ($b$) calculando el MSE en tiempo real.
 * **Simulador KNN:** Panel visual interactivo en dos dimensiones (Edad vs. Presión Arterial) para clasificar perfiles interactivos.
 
-### 8. Clasificación con Árboles de Decisión y Control de Sobreajuste
+### 8. Clasificación con Árboles de Decisión y Control de Sobreajuste (¡Completado!)
 * **Árbol Completo (Sin Podar):** Demostración empírica de Overfitting con una exactitud de entrenamiento del **82.7%** frente a una exactitud de evaluación (Test) de tan solo **58.2%**.
-* **Estrategia Próxima:** Implementación de técnicas de poda controlada de ramas (`max_depth`, `min_samples_leaf`) para corregir la memorización estadística y elevar la capacidad de generalización del diagnóstico clínico.
+* **Árbol Podado (Poda Controlada):** Implementación exitosa con profundidad controlada (`max_depth=3`). Corregimos las variables del espacio de trabajo de visualización, logrando mitigar la memorización del árbol y mejorando la capacidad de generalización en el conjunto de pruebas:
+  * **Exactitud en Entrenamiento (Train):** **63.9%**
+  * **Exactitud en Evaluación (Test):** **66.3%**
+  * **Resultado:** El modelo generaliza de forma balanceada y proporciona una estructura clínica clara y explicable para la toma de decisiones.
