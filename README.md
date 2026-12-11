@@ -1,4 +1,4 @@
- 🏥 Proyecto de Predicción de Enfermedades Cardíacas (UCI)
+## 🏥 Proyecto de Predicción de Enfermedades Cardíacas (UCI)
 
 Este proyecto implementa un flujo de trabajo completo de Machine Learning enfocado en la salud cardiovascular. A través del análisis exploratorio de datos (EDA), preprocesamiento automatizado, ingeniería de variables y modelado predictivo de clasificación y regresión, analizamos el conjunto de datos de enfermedades cardíacas de la **UCI (University of California, Irvine)** para estimar riesgos clínicos.
 
