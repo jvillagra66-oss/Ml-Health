@@ -1,6 +1,6 @@
-# 🏥 Proyecto de Predicción de Enfermedades Cardíacas (UCI)
+ 🏥 Proyecto de Predicción de Enfermedades Cardíacas (UCI)
 
-Este proyecto implementa un flujo de trabajo completo de Machine Learning enfocado en la salud cardiovascular. A través del análisis exploratorio de datos (EDA), preprocesamiento automatizado, ingeniería de variables y modelado predictivo, analizamos el conjunto de datos de enfermedades cardíacas de la **UCI (University of California, Irvine)** para clasificar el riesgo cardíaco y estimar valores fisiológicos clínicos continuos como el colesterol.
+Este proyecto implementa un flujo de trabajo completo de Machine Learning enfocado en la salud cardiovascular. A través del análisis exploratorio de datos (EDA), preprocesamiento automatizado, ingeniería de variables y modelado predictivo de clasificación y regresión, analizamos el conjunto de datos de enfermedades cardíacas de la **UCI (University of California, Irvine)** para estimar riesgos clínicos.
 
 ---
 
@@ -22,7 +22,7 @@ Este proyecto implementa un flujo de trabajo completo de Machine Learning enfoca
 * **Preprocesamiento Manual Optimizado:** Creación de variables dummy mediante `get_dummies` sobre factores determinantes (`sex`, `cp`) y normalización MinMax de variables continuas (`age`, `trestbps`, `chol`).
 
 ### 4. División de Datos (Split)
-* Partición robusta utilizando un **80% de datos para entrenamiento** (736 registros) y **20% para evaluación final** (184 registros) para evitar el sobreajustamiento.
+* Partición robusta utilizando un **80% de datos para entrenamiento** (736 registros) y **20% para evaluación final** (184 registros) para asegurar la validez de los resultados de prueba.
 
 ### 5. Clasificación Predictiva (Riesgo Cardíaco)
 * **Regresión Logística:** Clasificación con ajuste clínico del umbral de decisión a **47%** para balancear de forma efectiva la precisión y la sensibilidad (*recall*), obteniendo un balance de sensibilidad alto para proteger la salud de los pacientes.
@@ -33,7 +33,7 @@ Este proyecto implementa un flujo de trabajo completo de Machine Learning enfoca
 * **Objetivo:** Predecir los niveles de colesterol (`chol`) utilizando factores explicativos clínicos.
 * **Métricas de Evaluación Obtenidas:**
   * **MAE (Error Absoluto Medio):** **0.14**
-  * **MSE (Error Cuadrático Medio):** **0.0315** (equivalente a 3.15e-02)
+  * **MSE (Error Cuadrático Medio):** **0.0315**
   * **$R^2$ Score:** **0.0314**
 
 ### 7. Simuladores Interactivos
@@ -44,5 +44,8 @@ Este proyecto implementa un flujo de trabajo completo de Machine Learning enfoca
 * **Árbol Completo (Sin Podar):** Demostración empírica de Overfitting con una exactitud de entrenamiento del **82.7%** frente a una exactitud de evaluación (Test) de tan solo **58.2%**.
 * **Árbol Podado (Poda Controlada):** Implementación exitosa con profundidad controlada (`max_depth=3`). Corregimos las variables del espacio de trabajo de visualización, logrando mitigar la memorización del árbol y mejorando la capacidad de generalización en el conjunto de pruebas:
   * **Exactitud en Entrenamiento (Train):** **63.9%**
-  * **Exactitud en Evaluación (Test):** **66.3%**
+  * **Exactitud en Est (Test):** **66.3%**
   * **Resultado:** El modelo generaliza de forma balanceada y proporciona una estructura clínica clara y explicable para la toma de decisiones.
+
+### 9. Bosques Aleatorios e Inspección del Modelo (En Progreso)
+* **Objetivo:** Entrenar un clasificador robusto ensamble de tipo `RandomForestClassifier` e inspeccionar cuáles variables clínicas son más determinantes para el diagnóstico médico a través de técnicas avanzadas como *Feature Importance* y *Permutation Importance*.
