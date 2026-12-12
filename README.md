@@ -1,4 +1,4 @@
-## 🏥 Proyecto de Predicción de Enfermedades Cardíacas (UCI)
+ 🏥 Proyecto de Predicción de Enfermedades Cardíacas (UCI)
 
 Este proyecto implementa un flujo de trabajo completo de Machine Learning enfocado en la salud cardiovascular. A través del análisis exploratorio de datos (EDA), preprocesamiento automatizado, ingeniería de variables y modelado predictivo de clasificación y regresión, analizamos el conjunto de datos de enfermedades cardíacas de la **UCI (University of California, Irvine)** para estimar riesgos clínicos.
 
@@ -47,5 +47,5 @@ Este proyecto implementa un flujo de trabajo completo de Machine Learning enfoca
   * **Exactitud en Est (Test):** **66.3%**
   * **Resultado:** El modelo generaliza de forma balanceada y proporciona una estructura clínica clara y explicable para la toma de decisiones.
 
-### 9. Bosques Aleatorios e Inspección del Modelo (En Progreso)
-* **Objetivo:** Entrenar un clasificador robusto ensamble de tipo `RandomForestClassifier` e inspeccionar cuáles variables clínicas son más determinantes para el diagnóstico médico a través de técnicas avanzadas como *Feature Importance* y *Permutation Importance*.
+### 9. Bosques Aleatorios e Inspección del Modelo (¡Comenzado!)
+* **Objetivo:** Entrenar un clasificador robusto ensamble de tipo `RandomForestClassifier` e inspeccionar cuáles variables clínicas son más determinantes para el diagnóstico médico a través de técnicas avanzadas como *Feature Importance* y *Permutation Importance*. Hemos iniciado con la comparación del árbol de decisión inicial frente al ensamble de árboles.
